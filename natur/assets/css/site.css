@@ -161,8 +161,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Formate */
 .site-formats { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: end; }
 .site-format { text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
-.site-format__shape { background: linear-gradient(135deg, #8b7a68, #6f6153); border: 5px solid #E6D3B3; border-radius: 3px; box-shadow: var(--shadow-raised); margin: 0 auto 10px; position: relative; overflow: hidden; }
-.site-format__shape::after { content: ""; position: absolute; inset: 0; background-image: url('../img/stimmung/filz-textur.jpg'); background-size: 220px; opacity: .9; mix-blend-mode: normal; }
+.site-format__shape { background: var(--taupe-500); border-radius: 3px; margin: 0 auto 10px; }
 .site-format__shape--plain { border: 0; }
 .site-format strong { display: block; color: var(--ink); font-size: 14px; }
 
@@ -494,3 +493,88 @@ img { max-width: 100%; height: auto; }
   .site-swatch__body{padding:var(--space-4)}
   .site-swatch-tipp{flex-direction:column;align-items:flex-start;padding:var(--space-6)}
 }
+
+/* 26.11.2026: Kopfleiste entfernt, Menüpunkt Kontakt dazu – Menü bis zum Burger passend halten */
+@media (min-width: 981px) and (max-width: 1240px) {
+  .site-nav a { padding: 10px 6px; font-size: 13px; letter-spacing: .03em; }
+  .site-nav .nt-btn { margin-left: 8px; padding: 10px 16px; font-size: 14px; white-space: nowrap; }
+  .site-nav a { white-space: nowrap; }
+  .site-logo img { height: 36px; }
+  .site-header__row { gap: var(--space-4); }
+}
+
+/* 26.11.2026: Akustikdecke noch ohne eigene Seite – Karte nicht klickbar */
+.site-product--soon { cursor: default; }
+.site-product--soon:hover { transform: none; box-shadow: var(--shadow-tile); }
+.site-product--soon:hover .site-product__img img { transform: none; }
+
+/* 26.11.2026: Akustikdecke-Downloads noch nicht freigegeben, gleiche Optik ohne Link */
+.site-dl--soon { cursor: default; }
+.site-dl--soon:hover { transform: none; }
+
+/* 26.11.2026: Format-Kachel für individuelle Maße */
+.site-format__shape--custom { background: transparent; border: 2px dashed var(--taupe-600); display: grid; place-items: center; box-sizing: border-box; }
+.site-format__shape--custom span { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--taupe-700); }
+
+/* 26.11.2026: Farbkonzept näher am Prospekt F2026 – Taupe #B6AE9A prägt Bänder und Fuß (Kopfzeile bleibt weiß), Waldgrün nur noch für Logo, Überschriften und Knöpfe */
+.site-parent { background: var(--taupe-200); }
+/* Fuß und Kennzahlen-Band wie im Prospekt: Taupe mit dunkler Schrift */
+.nt-footer, .site-sec--deep {
+  background: var(--taupe-500);
+  --surface: var(--taupe-500); --surface-raised: var(--taupe-200);
+  --ink: #1F2B24; --ink-muted: #363B32; --heading: var(--forest-900);
+  --accent: var(--forest-900); --accent-hover: var(--forest-950); --on-accent: #FFFFFF; --accent-text: var(--forest-900);
+  --link: var(--forest-900); --line: rgba(31,43,36,0.22); --focus: var(--ziegler-blue);
+  color: var(--ink);
+}
+.nt-root .nt-footer a { color: var(--ink); }
+.site-sec--deep .nt-eyebrow, .nt-footer .nt-eyebrow, .nt-footer h2 { color: var(--forest-900); }
+.site-footer__grid p, .nt-footer__legal, .nt-root .nt-footer__legal a { color: #363B32; }
+.nt-footer__legal { border-top-color: rgba(31,43,36,.22); }
+.site-sec--deep .site-stat b { color: var(--forest-900); }
+
+/* 26.11.2026: Merkmal-Band unter dem Hero heller absetzen, damit es nicht mit dem Taupe-Textblock verschmilzt */
+.nt-band { background: #FFFFFF; padding-top: var(--space-16); padding-bottom: var(--space-12); }
+.nt-band::before { display: none; }
+.nt-band .nt-panel { box-shadow: 0 6px 22px rgba(46,40,28,.10); border: 1px solid var(--taupe-200); }
+
+/* 26.11.2026: Startseite ruhiger – Kennzahlen in der Merkmal-Karte, helle Kacheln, Farbreihe, Überschriften in normaler Schreibweise */
+.nt-panel__value { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 700; color: var(--forest-900); margin: 0 0 var(--space-2); white-space: nowrap; }
+.nt-panel__icon { width: 44px; height: 44px; margin-bottom: var(--space-4); }
+.nt-tile--soft { background: #FFFFFF; color: var(--ink); border: 1px solid var(--taupe-300); box-shadow: var(--shadow-raised); min-height: 220px; transition: transform .2s ease, box-shadow .2s ease; }
+.nt-root a.nt-tile--soft { color: var(--ink); }
+a.nt-tile--soft:hover { transform: translateY(-3px); box-shadow: var(--shadow-tile); }
+.nt-tile--soft .nt-tile__title { color: var(--forest-900); }
+.nt-tile--soft .nt-tile__text { color: var(--ink-muted); }
+.nt-badge--soft { background: var(--taupe-200); color: var(--forest-900); box-shadow: none; }
+.site-tile-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); justify-content: center; margin: var(--space-8) 0 0; }
+.site-farbreihe { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; aspect-ratio: 1 / 1; background: var(--taupe-200); }
+.site-farbreihe span { position: relative; overflow: hidden; border-radius: 4px; }
+.site-farbreihe img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; cursor: default; display: block; }
+.site-farbreihe em { position: absolute; left: 8px; bottom: 8px; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .06em; background: rgba(255,255,255,.88); color: var(--forest-900); padding: 2px 8px; border-radius: 99px; }
+.h2, .h3 { text-transform: none; letter-spacing: 0; }
+.h2 { font-size: 32px; line-height: 40px; }
+@media (max-width: 900px) { .h2 { font-size: 26px; line-height: 33px; } }
+.site-plan { aspect-ratio: 1 / 1; background: var(--taupe-200); }
+.site-plan svg { display: block; width: 100%; height: 100%; }
+
+/* 26.11.2026: Neu-Hinweis im Hero der Startseite */
+.site-neu { display: inline-flex; align-items: center; gap: 10px; margin: 0 auto var(--space-4); padding: 4px 16px 4px 4px; border-radius: var(--radius-pill); background: rgba(255,255,255,.55); border: 1px solid rgba(31,43,36,.18); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--forest-900); }
+.site-neu span { background: var(--forest-900); color: var(--cream-100); border-radius: var(--radius-pill); padding: 3px 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+
+/* 26.11.2026: Kennzeichnung KI-erzeugter Bilder (wird vom Build automatisch gesetzt) */
+:has(> .site-ki) { position: relative; }
+.site-ki { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 22px; height: 22px; display: grid; place-items: center; font-size: 9.5px; line-height: 1; font-weight: 700; letter-spacing: .02em; color: #fff; background: rgba(0,0,0,.34); border: 1px solid rgba(255,255,255,.55); border-radius: 50%; cursor: help; }
+.site-ki-hinweis { font-size: 13px; line-height: 20px; color: #363B32; margin: var(--space-8) 0 0; max-width: 60em; }
+.site-card--image > .site-ki { top: 8px; bottom: auto; }
+
+/* 26.11.2026: KI-Hinweis im Footer in einer Flucht mit dem restlichen Footer */
+.site-ki-hinweis { box-sizing: border-box; max-width: calc(var(--container-max) + 2 * var(--space-16)); margin: var(--space-8) auto 0; padding: 0 var(--space-16); }
+@media (max-width: 900px) { .site-ki-hinweis { padding: 0 var(--space-4); } }
+
+/* 26.11.2026: Sternchen an Schall- und Brandwerten, Hinweis am Seitenende */
+.site-stern, a.site-stern, a.site-stern:hover, a.site-stern:focus-visible { text-decoration: none !important; color: var(--ink) !important; font-weight: 700; margin-left: 1px; cursor: help; }
+a.site-stern:hover { opacity: .75; }
+.site-hinweis-werte { scroll-margin-top: 120px; }
+.site-hinweis-werte + .site-ki-hinweis { margin-top: var(--space-2); }
+.site-hinweis-werte:target { background: rgba(182,174,154,.28); outline: 6px solid rgba(182,174,154,.28); border-radius: 2px; }

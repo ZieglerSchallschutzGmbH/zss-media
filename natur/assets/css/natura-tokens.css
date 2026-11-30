@@ -21,6 +21,7 @@
   --white: #FFFFFF;
   --ink-950: #1A1A1A;
   /* Hauptfarbe aus dem Prospekt F2026 (Silentum-Taupe, gemessen #B6AE9A) */
+  --taupe-900: #4A4437;
   --taupe-700: #5E5849;
   --taupe-600: #7A7261;
   --taupe-500: #B6AE9A;
@@ -33,10 +34,10 @@
   /* Flaechen (hell, Aufbau wie ziegler-schallschutz.at) */
   --surface: #FFFFFF;
   --surface-raised: #FFFFFF;
-  --surface-soft: var(--taupe-100);
+  --surface-soft: var(--taupe-200);
   --surface-hero: var(--taupe-500);
   --surface-band: var(--taupe-500);
-  --surface-deep: var(--forest-950);
+  --surface-deep: var(--taupe-900);
   --ink: #1F2B24;
   --ink-muted: #55594F;
   --ink-inverse: var(--cream-100);
@@ -62,8 +63,8 @@
 .on-taupe, .nt-hero, .nt-band, .site-cta { --ink-muted: #363B32; }
 /* Dunkle Zonen (Kopfleiste, Footer, Kennzahlen, Rechner-Ergebnis) */
 .on-dark, .site-topbar, .nt-footer, .site-sec--deep, .site-calc__result, .site-grid-vis, .site-lightbox {
-  --surface: var(--forest-950); --surface-raised: var(--forest-900);
-  --ink: var(--cream-100); --ink-muted: #CBD4C8; --heading: var(--cream-100);
+  --surface: var(--taupe-900); --surface-raised: var(--taupe-700);
+  --ink: var(--cream-100); --ink-muted: #DDD7CA; --heading: var(--cream-100);
   --accent: var(--wheat-300); --accent-hover: var(--wheat-200); --on-accent: var(--bark-950); --accent-text: var(--wheat-300);
   --link: var(--wheat-300); --line: rgba(243,236,221,0.2); --focus: var(--wheat-300);
   color: var(--ink);

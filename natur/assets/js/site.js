@@ -76,9 +76,9 @@
   if (calc) {
     // Vorläufige Rechenwerte je Produkt: äquivalente Absorptionsfläche je m² Produktfläche (500–1000 Hz)
     var PROD = {   // Werte aus den Prospekten F2026 (αw, Standardformate)
-      segel: { a: 0.95, unit: 2.91, unitName: "Deckensegel Light à 2408 × 1208 mm", replaces: false },
-      wand:  { a: 0.80, unit: 2.91, unitName: "Wandabsorber Light à 2408 × 1208 mm", replaces: true },
-      decke: { a: 0.70, unit: 1.2, unitName: "Akustikdecken-Platten à 1200 × 1000 mm", replaces: true }
+      segel: { a: 0.95, unit: 2.91, unitName: "Akustiksegel Light à 2408 × 1208 mm", replaces: false },
+      wand:  { a: 0.80, unit: 2.91, unitName: "Wandabsorber Light à 2408 × 1208 mm", replaces: true }
+      // Natur Akustikdecke bis zum Marktstart nicht im Rechner
     };
     var USE = {
       besprechung: function (V) { return Math.max(0.3, 0.32 * Math.log10(V) - 0.17); },   // DIN 18041, A3
@@ -149,11 +149,11 @@
   var co2 = $("#co2-calc");
   if (co2) {
     var GWP = [
-      { id: "segelL", name: "Natur Deckensegel Light", gwp: -0.31, prod: "segel" },
-      { id: "segelR", name: "Natur Deckensegel Resistant", gwp: -0.43, prod: "segel" },
+      { id: "segelL", name: "Natur Akustiksegel Light", gwp: -0.31, prod: "segel" },
+      { id: "segelR", name: "Natur Akustiksegel Resistant", gwp: -0.43, prod: "segel" },
       { id: "wandL", name: "Natur Wandabsorber Light", gwp: -0.31, prod: "wand" },
       { id: "wandR", name: "Natur Wandabsorber Resistant", gwp: -0.43, prod: "wand" }
-      // Natur Akustikdecke (+1,25 kg CO₂e/m², vorläufig) bis zum Marktstart nicht im Rechner
+      // Natur Akustikdecke bis zum Marktstart nicht im Rechner
     ];
     var rows = $("#co2-rows"), n = 0;
     var sign = function (v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), d); };
@@ -198,41 +198,6 @@
     $("#co2-add").addEventListener("click", function () { addRow("wandL", 10); runCo2(); $$(".site-co2-row select", rows).pop().focus(); });
     addRow("segelL", 29);
     runCo2();
-  }
-
-  /* ---------- Deckenplatten-Rechner mit Raster-Vorschau ---------- */
-  var dcalc = $("#dp-calc");
-  if (dcalc) {
-    var d = function (id) { return document.getElementById(id); };
-    var drun = function () {
-      var L = Math.min(40, Math.max(1.2, parseFloat(d("dp-l").value) || 0));
-      var B = Math.min(30, Math.max(0.6, parseFloat(d("dp-b").value) || 0));
-      var nx = Math.ceil(L / 1.2 - 0.001), ny = Math.ceil(B / 0.6 - 0.001);
-      var full = Math.floor(L / 1.2) * Math.floor(B / 0.6);
-      var plates = Math.ceil(nx * ny * 1.03);
-      var battensX = (Math.floor(L / 0.6) + 1) * B;            // Traglatten quer, Achsabstand 600 mm
-      var battensY = (Math.floor(B / 0.6) + 1) * L;            // Querlatten unter den Längsstößen
-      var screws = plates * 6;
-      d("dp-area").textContent = fmt(L * B, 1) + " m²";
-      d("dp-plates").textContent = fmt(plates, 0);
-      d("dp-full").textContent = fmt(full, 0);
-      d("dp-battens").textContent = fmt(Math.ceil((battensX + battensY) * 1.05), 0) + " lfm";
-      d("dp-screws").textContent = fmt(screws, 0);
-      // Vorschau
-      var svg = d("dp-svg"), W = 560, Hh = 320, pad = 16;
-      var sc = Math.min((W - 2 * pad) / L, (Hh - 2 * pad) / B);
-      var w = L * sc, h = B * sc, ox = (W - w) / 2, oy = (Hh - h) / 2, out = "";
-      out += '<defs><pattern id="felt" width="60" height="60" patternUnits="userSpaceOnUse"><image href="assets/img/stimmung/filz-textur.jpg" width="60" height="60" opacity=".95"/></pattern></defs>';
-      out += '<rect x="' + ox + '" y="' + oy + '" width="' + w + '" height="' + h + '" fill="url(#felt)"/>';
-      out += '<rect x="' + ox + '" y="' + oy + '" width="' + w + '" height="' + h + '" fill="#C8B79E" opacity=".35"/>';
-      for (var i = 1; i < nx; i++) { var x = ox + i * 1.2 * sc; if (x < ox + w) out += '<line x1="' + x + '" y1="' + oy + '" x2="' + x + '" y2="' + (oy + h) + '" stroke="#3b2c20" stroke-opacity=".55" stroke-width="1"/>'; }
-      for (var j = 1; j < ny; j++) { var y = oy + j * 0.6 * sc; if (y < oy + h) out += '<line x1="' + ox + '" y1="' + y + '" x2="' + (ox + w) + '" y2="' + y + '" stroke="#3b2c20" stroke-opacity=".55" stroke-width="1"/>'; }
-      out += '<rect x="' + ox + '" y="' + oy + '" width="' + w + '" height="' + h + '" fill="none" stroke="#F3ECDD" stroke-width="2"/>';
-      out += '<text x="' + (ox + w / 2) + '" y="' + (oy - 4 < 12 ? oy + h + 14 : oy - 4) + '" fill="#F3ECDD" font-size="12" text-anchor="middle" font-family="Asap, sans-serif">' + fmt(L, 2) + ' m</text>';
-      svg.innerHTML = out;
-    };
-    ["dp-l", "dp-b"].forEach(function (id) { d(id).addEventListener("input", drun); });
-    drun();
   }
 
   /* ---------- Kontaktformular (Vorschau, ohne Versand) ---------- */
