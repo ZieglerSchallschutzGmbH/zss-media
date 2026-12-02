@@ -1,7 +1,7 @@
 # Erzeugt fehlende WebP-Fassungen (480/960/1600 px Breite) für JPG-Bilder, die eine Seite verwendet.
 # Läuft in GitHub Actions nach jedem Bild-Upload aus dem Verwaltungs-Tool; lokal genauso nutzbar:
 #   python _arbeitsdateien/bilder.py
-# Bilder, die schon Fassungen haben, bleibt unberührt (z. B. Filz mit eigener Qualität 74).
+# Bilder, die schon Fassungen haben, bleiben unberührt (z. B. Filz mit eigener Qualität 74).
 import os, pathlib, re
 from PIL import Image
 
