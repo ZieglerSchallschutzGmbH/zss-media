@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://www.natur-akustik.at/sitemap.xml
