@@ -142,3 +142,39 @@ dialog::backdrop { background: rgba(20,30,25,.45); }
   .seitenliste { max-height: 40vh; border-right: 0; }
   .kopf { flex-wrap: wrap; }
 }
+
+/* Hilfe */
+.frage { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--linie); background: #fff; color: var(--gruen); font: 700 12px/1 Asap, Arial, sans-serif; cursor: pointer; padding: 0; margin-left: 4px; vertical-align: 1px; }
+.frage:hover { border-color: var(--gruen); }
+.anmeldung__hilfe { margin: 14px 0 0; font-size: 14px; }
+.leer p { text-align: center; }
+.hilfe-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(600px, 100vw); background: var(--papier); box-shadow: -20px 0 60px rgba(20,30,25,.18); z-index: 20; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 0; }
+.hilfe-panel__kopf { display: flex; justify-content: space-between; align-items: center; }
+.hilfe-panel__kopf h2 { font-size: 19px; color: var(--gruen); }
+.hilfe-panel__inhalt { flex: 1; overflow: auto; padding-bottom: 24px; margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+.hilfe-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hilfe-liste a { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 10px; text-decoration: none; color: var(--text); background: #fff; }
+.hilfe-liste a:hover { border-color: var(--gruen); }
+.hilfe-liste b { color: var(--gruen); }
+.hilfe-liste small { color: var(--leise); line-height: 1.4; }
+.hilfe-leer { color: var(--leise); }
+.hilfe-zurueck { margin: 0 0 8px; font-size: 14px; }
+.hilfe-artikel { line-height: 1.55; font-size: 15px; }
+.hilfe-artikel h3 { font-size: 20px; margin-bottom: 10px; color: var(--gruen); }
+.hilfe-artikel h4 { margin: 16px 0 4px; font-size: 15px; }
+.hilfe-artikel ol, .hilfe-artikel ul { padding-left: 22px; }
+.hilfe-artikel li { margin: 3px 0; }
+.hilfe-artikel code { background: var(--creme); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+.hilfe-tipp { background: #EEF5F0; border-left: 3px solid var(--gruen); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+.hilfe-faq dt { font-weight: 700; margin-top: 12px; }
+.hilfe-faq dd { margin: 2px 0 0; color: var(--leise); }
+.hilfe-bild { margin: 16px 0; }
+.hilfe-bild__rahmen { position: relative; display: block; border: 1px solid var(--linie); border-radius: 10px; overflow: hidden; box-shadow: var(--schatten); }
+.hilfe-bild img { display: block; width: 100%; height: auto; }
+.hilfe-marker { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; background: #E0A526; color: #1F2A23; font: 700 13px/24px Asap, Arial, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.35); pointer-events: none; }
+.hilfe-bild figcaption ol { margin: 10px 0 0; padding-left: 0; list-style: none; counter-reset: m; font-size: 14px; }
+.hilfe-bild figcaption li { counter-increment: m; display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; margin: 5px 0; }
+.hilfe-bild figcaption li::before { content: counter(m); width: 20px; height: 20px; border-radius: 50%; background: #E0A526; font: 700 12px/20px Asap, Arial, sans-serif; text-align: center; margin-top: 1px; }
+.hilfe-siehe { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--linie); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.hilfe-siehe h4 { margin: 0; width: 100%; font-size: 13px; color: var(--leise); text-transform: uppercase; letter-spacing: .05em; }
+.dlg details + label { margin-top: 14px; }

@@ -239,8 +239,8 @@
         type: 'button', 'aria-current': Z.aktuell && Z.aktuell.datei === s.datei ? 'true' : 'false', onclick: () => oeffne(s.datei),
         title: s.ergebnis ? `Prüfung: ${s.ergebnis.wertung} von 100` : '',
       }, el('span', { class: 'punkt punkt--' + st, 'aria-label': st === 'ok' ? 'gut' : st === 'warn' ? 'Hinweise' : 'Fehler' }),
-      el('span', { class: 'name' }, seiteName(s), s.entwurf ? el('span', { class: 'marke', text: 'Entwurf' }) : null),
-      el('span', { class: 'datei', text: s.datei }))));
+      el('span', { class: 'name', text: seiteName(s) }),
+      el('span', { class: 'datei' }, s.datei, s.entwurf ? el('span', { class: 'marke', text: 'Entwurf' }) : null))));
     });
   }
 
@@ -306,6 +306,7 @@
     doc.addEventListener('click', vorschauKlick, true);
     doc.addEventListener('input', () => geaendert());
     doc.addEventListener('keydown', tastatur);
+    doc.addEventListener('keydown', (e) => { if (e.key === 'F1') { e.preventDefault(); window.NaturHilfe && NaturHilfe.oeffnen(); } });
     doc.addEventListener('paste', (e) => {
       e.preventDefault();
       doc.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s*\n\s*/g, ' '));

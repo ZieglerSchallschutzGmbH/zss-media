@@ -25,6 +25,7 @@
         <button class="btn btn--primaer" type="submit">Anmelden</button>
         <p class="fehlertext" id="anmeldung-fehler" role="alert"></p>
       </form>
+      <p class="anmeldung__hilfe"><a href="#" data-hilfe="anmelden">Ausführliche Hilfe zur Anmeldung</a></p>
       <details class="hilfe">
         <summary>So bekommst du einen Schlüssel</summary>
         <ol>
@@ -43,6 +44,7 @@
       <div class="kopf__marke"><img src="../assets/img/logo/natur-logo-gruen.svg" width="150" height="35" alt="NATUR"><span>Verwaltung</span></div>
       <div class="kopf__status" id="baustatus" aria-live="polite"></div>
       <div class="kopf__aktionen">
+        <button class="btn btn--leise" type="button" data-hilfe="" title="Hilfe (F1)">Hilfe</button>
         <a class="btn btn--leise" id="zur-seite" href="../index.html" target="_blank" rel="noopener">Website öffnen</a>
         <button class="btn btn--leise" id="abmelden" type="button">Abmelden</button>
       </div>
@@ -59,7 +61,7 @@
     </aside>
 
     <main class="arbeitsflaeche" id="arbeitsflaeche">
-      <div class="leer" id="leer"><p>Wähle links eine Seite aus oder lege eine neue an.</p></div>
+      <div class="leer" id="leer"><p>Wähle links eine Seite aus oder lege eine neue an.</p><p><a href="#" data-hilfe="erste-schritte">Erste Schritte in der Hilfe ansehen</a></p></div>
       <div id="editor" hidden>
         <div class="editorkopf">
           <div>
@@ -98,7 +100,7 @@
 
     <aside class="pruefleiste" id="pruefleiste" aria-label="Seiteneinstellungen und Prüfung" hidden>
       <section class="karte">
-        <h3>Seiteneinstellungen</h3>
+        <h3>Seiteneinstellungen <button class="frage" type="button" data-hilfe="einstellungen" aria-label="Hilfe zu den Seiteneinstellungen">?</button></h3>
         <label for="m-title">Titel im Suchergebnis <span class="zaehler" id="z-title"></span></label>
         <input id="m-title" data-meta="title">
         <label for="m-desc">Beschreibung im Suchergebnis <span class="zaehler" id="z-desc"></span></label>
@@ -121,13 +123,14 @@
         <div class="google" id="google"></div>
       </section>
       <section class="karte">
-        <h3>Prüfung <span class="wertung" id="wertung"></span></h3>
+        <h3><span>Prüfung <button class="frage" type="button" data-hilfe="pruefung" aria-label="Hilfe zur Prüfung">?</button></span> <span class="wertung" id="wertung"></span></h3>
         <div id="pruefung"></div>
       </section>
     </aside>
   </div>
 </div>
 <div class="meldung" id="meldung" role="status" aria-live="polite"></div>
+<script src="hilfe.js"></script>
 <script src="pruefung.js"></script>
 <script src="app.js"></script>
 </body>
