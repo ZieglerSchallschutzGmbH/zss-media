@@ -1,0 +1,89 @@
+<!-- title: Raumakustik-Rechner · Nachhallzeit berechnen · Natur | desc: Berechnen Sie in einer Minute die Nachhallzeit Ihres Raums und die nötige Fläche an Natur Schallabsorbern. Mit Richtwerten nach DIN 18041. | nav: raumakustik -->
+<section class="nt-hero nt-hero--sub">
+  <div class="nt-hero__text">
+    <p class="nt-eyebrow">Raumakustik</p>
+    <h1 class="nt-hero__title">Wie klingt Ihr Raum?</h1>
+    <p class="nt-hero__lead">Die Nachhallzeit sagt, wie lange ein Ton im Raum nachklingt. Ist sie zu lang, wird es laut und anstrengend. Berechnen Sie hier, wie viel Natur Schallabsorber Ihr Raum braucht.</p>
+    <div class="nt-hero__actions"><a class="nt-btn" href="#rt-calc">Zum Rechner</a></div>
+  </div>
+  <div class="nt-hero__media"><img src="assets/img/referenzen/segel-flur-arbeitsplatz.jpg" alt="Zwei Natur Akustiksegel in einem hellen Flur mit Arbeitsplatz am Fenster" fetchpriority="high"></div>
+</section>
+
+<section class="site-sec"><div class="wrap">
+  <div class="site-sec__head reveal"><div><p class="nt-eyebrow">Rechner</p><h2 class="h2">Nachhallzeit berechnen</h2><p class="lead site-muted">Näherung nach Sabine für mittlere Frequenzen (500 bis 1000 Hz). Für die verbindliche Planung besprechen wir die Situation gerne mit Ihnen.</p></div></div>
+  <div class="site-calc reveal" id="rt-calc">
+    <form class="site-calc__form" onsubmit="return false">
+      <div class="site-calc__row">
+        <div class="site-field"><label for="rt-l">Länge (m)</label><input id="rt-l" type="number" inputmode="decimal" min="2" max="60" step="0.1" value="8"></div>
+        <div class="site-field"><label for="rt-b">Breite (m)</label><input id="rt-b" type="number" inputmode="decimal" min="2" max="40" step="0.1" value="6"></div>
+        <div class="site-field"><label for="rt-h">Höhe (m)</label><input id="rt-h" type="number" inputmode="decimal" min="2" max="12" step="0.1" value="3"></div>
+      </div>
+      <div class="site-field"><label for="rt-use">Nutzung</label>
+        <select id="rt-use">
+          <option value="besprechung">Besprechung, Seminar (DIN 18041, A3)</option>
+          <option value="klasse">Klassenzimmer (DIN 18041, A3)</option>
+          <option value="inklusiv">Klasse inklusiv, Kindergarten (DIN 18041, A4)</option>
+          <option value="buero">Büro, Großraum (Richtwert 0,55 s)</option>
+          <option value="gastro">Gastronomie (Richtwert 0,65 s)</option>
+        </select></div>
+      <div class="site-field"><label for="rt-state">Raum heute</label>
+        <select id="rt-state">
+          <option value="0.05">Sehr hart: Beton, Glas, Fliesen</option>
+          <option value="0.08" selected>Üblich: Putz, Parkett, wenig Möbel</option>
+          <option value="0.12">Möbliert: Teppich, Regale, Vorhänge</option>
+        </select></div>
+      <div class="site-field"><label for="rt-prod">Produkt</label>
+        <select id="rt-prod">
+          <option value="segel">Natur Akustiksegel Light (abgehängt, 200 mm)</option>
+          <option value="wand">Natur Wandabsorber Light</option>
+        </select></div>
+      <div class="site-field"><label for="rt-area">Produktfläche: <span id="rt-area-out">–</span></label><input id="rt-area" type="range" min="0" max="48" step="0.1" value="10"><span class="site-field__hint">Der Regler startet bei der empfohlenen Fläche. Verschieben Sie ihn, um andere Varianten zu prüfen.</span></div>
+    </form>
+    <div class="site-calc__result" aria-live="polite">
+      <div class="site-rt">
+        <div class="site-rt__box"><div class="site-rt__label">Heute</div><div class="site-rt__value" id="rt-t0">–</div></div>
+        <div class="site-rt__box"><div class="site-rt__label">Mit Natur Absorbern</div><div class="site-rt__value" id="rt-t1">–</div></div>
+      </div>
+      <div>
+        <div class="site-meter" aria-hidden="true"><span class="site-meter__mark site-meter__mark--before" id="rt-mark0"></span><span class="site-meter__mark" id="rt-markT" style="background:var(--wheat-300);height:12px;top:0;width:3px"></span><span class="site-meter__mark" id="rt-mark1"></span></div>
+        <div class="site-meter__labels"><span>0 s</span><span>ruhig</span><span>hallig</span><span>2,5 s</span></div>
+      </div>
+      <div class="site-calc__kpis">
+        <div class="site-kpi"><b id="rt-v">–</b><span>Raumvolumen</span></div>
+        <div class="site-kpi"><b id="rt-target">–</b><span>Zielwert</span></div>
+        <div class="site-kpi"><b id="rt-need">–</b><span>empfohlene Fläche</span></div>
+      </div>
+      <p style="margin:0"><b id="rt-units">–</b> <span id="rt-units-name"></span></p>
+      <p id="rt-verdict" style="margin:0" class="site-muted"></p>
+      <a class="nt-btn" id="rt-send" href="kontakt.html?anliegen=beratung">Ergebnis besprechen</a>
+      <p class="site-field__hint" style="margin:0">Ihre Raumdaten und das Ergebnis stehen dann schon in der Anfrage.</p>
+    </div>
+  </div>
+  <p class="site-note reveal">Die Berechnung ist eine Näherung und ersetzt keine raumakustische Planung. Rechenwerte der Produkte: Absorptionsgrade nach Prospekt F2026,{{*}} Näherung ohne Randeffekte.</p>
+</div></section>
+
+<section class="site-sec site-sec--raised"><div class="wrap">
+  <div class="site-split">
+    <div class="site-split__text reveal">
+      <p class="nt-eyebrow">Grundlagen</p>
+      <h2 class="h2">Was die Nachhallzeit bedeutet</h2>
+      <p>Die Nachhallzeit ist die Zeit, bis ein Ton im Raum um 60 dB leiser geworden und damit praktisch verklungen ist. In einem leeren Raum mit Beton und Glas sind das oft 1,5 Sekunden und mehr.</p>
+      <p>In so einem Raum überlagern sich Silben. Man versteht schlechter, spricht lauter, und alle anderen auch. Absorber verkürzen die Nachhallzeit. Für Besprechungsräume und Klassen empfiehlt die DIN 18041 Werte um 0,5 bis 0,6 Sekunden.</p>
+      <a class="site-link-arrow" href="kontakt.html?anliegen=besichtigung">Besichtigung anfragen {{icon:pfeil}}</a>
+    </div>
+    <div class="reveal">
+      <div class="site-stats" style="grid-template-columns:1fr 1fr">
+        <div class="site-stat"><b>0,53 s</b><span>Sollwert für einen Klassen- oder Besprechungsraum mit 150 m³ (DIN 18041, A3). Größere Räume dürfen etwas länger nachhallen.</span></div>
+        <div class="site-stat"><b>30+ Jahre</b><span>Erfahrung von ZIEGLER SCHALLSCHUTZ in Raumakustik-Projekten</span></div>
+        <div class="site-stat"><b>Garantie</b><span>Akustik-Garantie bei Sanierungen mit beauftragter Nachhallzeitmessung im eingerichteten Raum</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="site-sec"><div class="wrap">
+  <div class="site-cta reveal">
+    <div class="site-cta__text"><p class="nt-eyebrow">Besichtigung</p><h2 class="h2">Wir sehen uns Ihren Raum an</h2><p>Bei einer Besichtigung nehmen wir die Ist-Situation auf und besprechen mit Ihnen, was akustisch, baulich und optisch für Ihren Raum in Frage kommt. Messungen sind bei großen Hallen und Großraumbüros oder auf Anfrage möglich.</p><a class="nt-btn" href="kontakt.html?anliegen=besichtigung">Besichtigung anfragen</a></div>
+    <div class="site-cta__media"><img src="assets/img/referenzen/segel-eingang.jpg" alt="Eingangsbereich mit Natur Akustiksegeln" loading="lazy"></div>
+  </div>
+</div></section>

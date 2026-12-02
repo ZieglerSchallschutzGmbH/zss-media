@@ -578,3 +578,8 @@ a.site-stern:hover { opacity: .75; }
 .site-hinweis-werte { scroll-margin-top: 120px; }
 .site-hinweis-werte + .site-ki-hinweis { margin-top: var(--space-2); }
 .site-hinweis-werte:target { background: rgba(182,174,154,.28); outline: 6px solid rgba(182,174,154,.28); border-radius: 2px; }
+
+/* Bilder im Ratgeber-Text (Baustein aus dem Verwaltungs-Tool) */
+.site-article figure { margin: var(--space-8) 0; }
+.site-article figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.site-article figcaption { margin-top: var(--space-2); font-size: 14px; opacity: .75; }

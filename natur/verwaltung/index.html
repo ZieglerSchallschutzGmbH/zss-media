@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src 'self' about:; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Natur Verwaltung</title>
+<link rel="icon" href="../assets/img/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <section id="anmeldung" class="anmeldung" hidden>
+    <div class="anmeldung__box">
+      <img src="../assets/img/logo/natur-logo-gruen.svg" width="220" height="51" alt="NATUR by ZIEGLER SCHALLSCHUTZ">
+      <h1>Verwaltung</h1>
+      <p>Melde dich mit einem GitHub-Zugangsschlüssel an. Der Schlüssel bleibt nur in diesem Browser gespeichert und wird nirgends sonst abgelegt.</p>
+      <form id="anmeldung-form">
+        <label for="token">GitHub-Zugangsschlüssel</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" required>
+        <label class="check"><input id="merken" type="checkbox"> Auf diesem Gerät angemeldet bleiben</label>
+        <button class="btn btn--primaer" type="submit">Anmelden</button>
+        <p class="fehlertext" id="anmeldung-fehler" role="alert"></p>
+      </form>
+      <details class="hilfe">
+        <summary>So bekommst du einen Schlüssel</summary>
+        <ol>
+          <li>Auf github.com oben rechts auf dein Bild, dann <b>Settings</b>, ganz unten <b>Developer settings</b>.</li>
+          <li><b>Personal access tokens</b>, dann <b>Fine-grained tokens</b>, dann <b>Generate new token</b>.</li>
+          <li>Resource owner: <b>ZieglerSchallschutzGmbH</b>. Repository access: nur <b>zss-media</b>.</li>
+          <li>Permissions: <b>Contents</b> auf „Read and write“, <b>Actions</b> auf „Read-only“.</li>
+          <li>Ablaufdatum setzen (z. B. 90 Tage), erzeugen und hier einfügen. Den Schlüssel nicht in Dateien oder Mails speichern.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <div id="oberflaeche" class="oberflaeche" hidden>
+    <header class="kopf">
+      <div class="kopf__marke"><img src="../assets/img/logo/natur-logo-gruen.svg" width="150" height="35" alt="NATUR"><span>Verwaltung</span></div>
+      <div class="kopf__status" id="baustatus" aria-live="polite"></div>
+      <div class="kopf__aktionen">
+        <a class="btn btn--leise" id="zur-seite" href="../index.html" target="_blank" rel="noopener">Website öffnen</a>
+        <button class="btn btn--leise" id="abmelden" type="button">Abmelden</button>
+      </div>
+    </header>
+
+    <aside class="seitenliste" aria-label="Seiten">
+      <div class="seitenliste__kopf">
+        <h2>Seiten</h2>
+        <button class="btn btn--primaer btn--klein" id="neue-seite" type="button">+ Neue Seite</button>
+      </div>
+      <input class="suche" id="suche" type="search" placeholder="Seite suchen" aria-label="Seite suchen">
+      <ul id="liste"></ul>
+      <p class="seitenliste__fuss"><span class="punkt punkt--ok"></span> gut <span class="punkt punkt--warn"></span> Hinweise <span class="punkt punkt--fehler"></span> Fehler</p>
+    </aside>
+
+    <main class="arbeitsflaeche" id="arbeitsflaeche">
+      <div class="leer" id="leer"><p>Wähle links eine Seite aus oder lege eine neue an.</p></div>
+      <div id="editor" hidden>
+        <div class="editorkopf">
+          <div>
+            <h2 id="ed-titel"></h2>
+            <p class="editorkopf__datei" id="ed-datei"></p>
+          </div>
+          <div class="editorkopf__aktionen">
+            <button class="btn btn--leise" id="umbenennen" type="button">Umbenennen</button>
+            <button class="btn btn--leise btn--gefahr" id="loeschen" type="button">Löschen</button>
+            <button class="btn btn--primaer" id="speichern" type="button" disabled>Veröffentlichen</button>
+          </div>
+        </div>
+        <div class="reiter" role="tablist">
+          <button role="tab" class="reiter__btn" data-modus="visuell" aria-selected="true">Inhalt</button>
+          <button role="tab" class="reiter__btn" data-modus="code" aria-selected="false">HTML</button>
+          <button role="tab" class="reiter__btn" data-modus="versionen" aria-selected="false">Versionen</button>
+          <span class="reiter__platz"></span>
+          <div class="werkzeuge" id="werkzeuge">
+            <button class="btn btn--leise btn--klein" id="wz-baustein" type="button">+ Baustein</button>
+            <button class="btn btn--leise btn--klein" id="wz-bild" type="button">Bild</button>
+            <button class="btn btn--leise btn--klein" id="wz-fett" type="button" title="Fett (Strg+B)"><b>F</b></button>
+            <button class="btn btn--leise btn--klein" id="wz-link" type="button">Link</button>
+            <button class="btn btn--leise btn--klein" id="wz-stern" type="button" title="Hinweis-Sternchen hinter einen Schall- oder Brandwert setzen">Wert *</button>
+            <span class="trenner"></span>
+            <button class="btn btn--leise btn--klein" id="wz-breite" type="button" aria-pressed="false">Handy-Ansicht</button>
+          </div>
+        </div>
+        <div class="hinweisband" id="hinweisband" hidden></div>
+        <div class="buehne" id="buehne">
+          <iframe id="vorschau" title="Seitenvorschau zum Bearbeiten"></iframe>
+          <textarea id="code" spellcheck="false" hidden aria-label="HTML-Quelltext der Seite"></textarea>
+          <div id="versionen" class="versionen" hidden></div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="pruefleiste" id="pruefleiste" aria-label="Seiteneinstellungen und Prüfung" hidden>
+      <section class="karte">
+        <h3>Seiteneinstellungen</h3>
+        <label for="m-title">Titel im Suchergebnis <span class="zaehler" id="z-title"></span></label>
+        <input id="m-title" data-meta="title">
+        <label for="m-desc">Beschreibung im Suchergebnis <span class="zaehler" id="z-desc"></span></label>
+        <textarea id="m-desc" data-meta="desc" rows="4"></textarea>
+        <label for="m-keyword">Fokus-Suchbegriff</label>
+        <input id="m-keyword" data-meta="keyword" placeholder="z. B. Akustiksegel Schafwolle">
+        <div class="zweispaltig">
+          <div><label for="m-nav">Menüpunkt aktiv</label>
+            <select id="m-nav" data-meta="nav"></select></div>
+          <div><label for="m-parent">Liegt unter</label>
+            <select id="m-parent" data-meta="parent"></select></div>
+        </div>
+        <label for="m-crumb">Kurzname im Pfad</label>
+        <input id="m-crumb" data-meta="crumb">
+        <label class="check"><input type="checkbox" id="m-entwurf" data-meta="entwurf"> Entwurf, noch nicht veröffentlichen</label>
+        <label class="check"><input type="checkbox" id="m-noindex" data-meta="noindex"> Nicht in Suchmaschinen aufnehmen</label>
+      </section>
+      <section class="karte">
+        <h3>So erscheint die Seite bei Google</h3>
+        <div class="google" id="google"></div>
+      </section>
+      <section class="karte">
+        <h3>Prüfung <span class="wertung" id="wertung"></span></h3>
+        <div id="pruefung"></div>
+      </section>
+    </aside>
+  </div>
+</div>
+<div class="meldung" id="meldung" role="status" aria-live="polite"></div>
+<script src="pruefung.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

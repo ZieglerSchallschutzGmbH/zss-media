@@ -1,0 +1,82 @@
+<!-- title: Kontakt · Natur by ZIEGLER SCHALLSCHUTZ | desc: Muster anfordern, Beratung oder Angebot für Natur Schallabsorber aus Silentum® Schafwolle. ZIEGLER SCHALLSCHUTZ, Oberndorf bei Salzburg. | nav: kontakt -->
+<section class="site-sec" style="padding-bottom:var(--space-12)"><div class="wrap">
+  <p class="nt-eyebrow">Kontakt</p>
+  <h1 class="h1" style="margin-bottom:var(--space-4)">Schreiben Sie uns</h1>
+  <p class="lead site-muted content" style="margin:0">Muster, Beratung, Angebot oder Besichtigung: Wir melden uns innerhalb von zwei Werktagen.</p>
+</div></section>
+
+<section class="site-sec" style="padding-top:0"><div class="wrap">
+  <div class="site-contact">
+    <form class="site-form" id="kontakt-form" novalidate enctype="multipart/form-data">
+      <fieldset class="site-field" style="border:0;padding:0;margin:0">
+        <legend class="site-field__label" style="margin-bottom:10px">Ihr Anliegen</legend>
+        <div class="site-choice">
+          <label><input type="radio" name="anliegen" value="muster"><span>Muster anfordern</span></label>
+          <label><input type="radio" name="anliegen" value="beratung" checked><span>Beratung</span></label>
+          <label><input type="radio" name="anliegen" value="angebot"><span>Angebot</span></label>
+          <label><input type="radio" name="anliegen" value="besichtigung"><span>Besichtigung</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="site-field" style="border:0;padding:0;margin:0">
+        <legend class="site-field__label" style="margin-bottom:10px">Produkt</legend>
+        <div class="site-choice">
+          <label><input type="radio" name="produkt" value="segel"><span>Akustiksegel</span></label>
+          <label><input type="radio" name="produkt" value="wand"><span>Wandabsorber</span></label>
+          <label><input type="radio" name="produkt" value="decke"><span>Akustikdecke</span></label>
+          <label><input type="radio" name="produkt" value="offen" checked><span>Noch offen</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="site-field" id="k-farben" style="border:0;padding:0;margin:0">
+        <legend class="site-field__label" style="margin-bottom:10px">Gewünschte Farbmuster</legend>
+        <div class="site-choice">
+          <label><input type="checkbox" name="farben" value="Origin" checked><span>Origin</span></label>
+          <label><input type="checkbox" name="farben" value="Creme" checked><span>Creme</span></label>
+          <label><input type="checkbox" name="farben" value="Stone" checked><span>Stone</span></label>
+          <label><input type="checkbox" name="farben" value="Wood" checked><span>Wood</span></label>
+        </div>
+        <span class="site-field__hint">Abwählen, was Sie nicht brauchen. Ein Rahmenmuster aus Fichte liegt bei. Natürliche Fasern: Der Farbton kann von Charge zu Charge abweichen.</span>
+      </fieldset>
+      <div class="site-rechner" id="k-rechner" hidden>
+        <p class="site-field__label" id="k-rechner-label">Aus dem Raumakustik-Rechner übernommen</p>
+        <pre id="k-rechner-text"></pre>
+        <input type="hidden" name="rechner" id="k-rechner-val">
+        <button type="button" class="site-linkbtn" id="k-rechner-weg">Nicht mitschicken</button>
+      </div>
+      <div class="site-form__row">
+        <div class="site-field"><label for="k-name">Name *</label><input id="k-name" name="name" autocomplete="name" data-required><span class="site-field__error">Bitte geben Sie Ihren Namen an.</span></div>
+        <div class="site-field"><label for="k-firma">Firma</label><input id="k-firma" name="firma" autocomplete="organization"></div>
+      </div>
+      <div class="site-form__row">
+        <div class="site-field"><label for="k-mail">E-Mail *</label><input id="k-mail" name="email" type="email" autocomplete="email" data-required><span class="site-field__error">Bitte geben Sie eine gültige E-Mail-Adresse an.</span></div>
+        <div class="site-field"><label for="k-tel">Telefon</label><input id="k-tel" name="telefon" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="site-form__row">
+        <div class="site-field"><label for="k-adresse">Lieferadresse für Muster</label><input id="k-adresse" name="adresse" autocomplete="street-address"></div>
+        <div class="site-field"><label for="k-ort">PLZ und Ort</label><input id="k-ort" name="ort" autocomplete="address-level2"></div>
+      </div>
+      <div class="site-field"><label for="k-text">Nachricht *</label><textarea id="k-text" name="nachricht" data-required placeholder="Zum Beispiel: Raumgröße, Nutzung, gewünschter Termin"></textarea><span class="site-field__error">Bitte schreiben Sie uns kurz Ihr Anliegen.</span></div>
+      <div class="site-field"><label for="k-dateien">Grundriss oder Fotos (optional)</label><input id="k-dateien" name="dateien" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.heic,.dwg,.dxf"><span class="site-field__hint" id="k-dateien-hint">PDF, JPG, PNG, HEIC, DWG oder DXF, zusammen höchstens 15 MB. Ein Handyfoto vom Raum reicht.</span><span class="site-field__error">Die Dateien sind zusammen größer als 15 MB. Bitte weniger oder kleinere Dateien wählen.</span></div>
+      <label class="site-check site-field"><input type="checkbox" name="datenschutz" data-required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. *</span><span class="site-field__error" style="grid-column:2">Bitte bestätigen Sie die Datenschutzerklärung.</span></label>
+      <div class="site-form__success" tabindex="-1" role="status">Vielen Dank. Ihre Anfrage ist vollständig. Hinweis: In dieser Vorschau ist der Versand noch nicht angebunden.</div>
+      <div><button class="nt-btn" type="submit">Anfrage senden</button></div>
+      <p class="site-note" style="margin:0">* Pflichtfeld</p>
+    </form>
+
+    <aside class="site-aside">
+      <div class="site-card">
+        <h2 class="h4">ZIEGLER SCHALLSCHUTZ GmbH</h2>
+        <div class="site-contact-line">{{icon:ort}}<span>Salzburgerstraße 177a<br>5110 Oberndorf bei Salzburg<br>Österreich</span></div>
+        <div class="site-contact-line">{{icon:telefon}}<span><a href="tel:+43627222000">+43 6272 22000</a><br><a href="tel:+43662454580">+43 662 454580</a></span></div>
+        <div class="site-contact-line">{{icon:mail}}<span><a href="mailto:office@ziegler-schallschutz.at">office@ziegler-schallschutz.at</a></span></div>
+        <div class="site-contact-line">{{icon:uhr}}<span>Mo bis Do 8 bis 12 und 13 bis 16 Uhr<br>Fr 8 bis 13 Uhr</span></div>
+      </div>
+      <div class="site-card site-card--image">
+        <img src="assets/img/stimmung/material-stillleben.jpg" alt="Muster: Schafwolle, Fichtenholz und Karton" loading="lazy" style="aspect-ratio:16/11;object-position:center 45%">
+        <div class="site-card__body">
+          <h2 class="h4">Das Musterset</h2>
+          <p class="site-muted" style="font-size:15px;line-height:24px">Muster der Silentum® Schafwolle in den Naturfarben Origin, Creme, Stone und Wood sowie Rahmenmuster aus Fichte. Nähere Angaben zum Musterversand erhalten Sie auf Anfrage.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div></section>
