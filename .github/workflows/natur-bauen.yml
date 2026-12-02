@@ -1,0 +1,58 @@
+# Baut die Natur-Website, sobald das Verwaltungs-Tool (oder der lokale Abgleich) Quellen oder Bilder ändert.
+# Quelle:  _natur-quelle/  (seiten/, build.py, bilder.py, weiterleitungen.json)
+# Ergebnis: natur/  (GitHub Pages: https://zieglerschallschutzgmbh.github.io/zss-media/natur/)
+# Späterer eigener Webspace: unter Settings > Secrets and variables > Actions die Variable WEBSPACE_HOST
+# und die Secrets WEBSPACE_USER / WEBSPACE_PASSWORT anlegen, dann lädt der letzte Schritt per SFTP hoch.
+name: Natur-Website bauen
+
+on:
+  push:
+    branches: [main]
+    paths: ["_natur-quelle/**", "natur/assets/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: natur-bauen
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.0.0
+      - name: Bilder und Seiten bauen
+        env:
+          NATUR_ROOT: natur
+          NATUR_VORSCHAU: ${{ vars.WEBSPACE_HOST == '' && '1' || '0' }}
+          PYTHONUTF8: "1"
+        run: |
+          python _natur-quelle/bilder.py
+          python _natur-quelle/build.py
+      - name: Ergebnis speichern
+        run: |
+          git config user.name "Natur-Build"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A natur
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Natur-Website gebaut"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 5; done
+          exit 1
+      - name: Auf eigenen Webspace hochladen (nur wenn eingerichtet)
+        if: ${{ vars.WEBSPACE_HOST != '' }}
+        env:
+          HOST: ${{ vars.WEBSPACE_HOST }}
+          ZIELORDNER: ${{ vars.WEBSPACE_ORDNER }}
+          USER: ${{ secrets.WEBSPACE_USER }}
+          PASS: ${{ secrets.WEBSPACE_PASSWORT }}
+        run: |
+          sudo apt-get install -y -qq lftp
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "set sftp:auto-confirm yes; mirror -R --delete --verbose natur ${ZIELORDNER:-/}; quit"
