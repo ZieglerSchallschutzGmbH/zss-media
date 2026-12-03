@@ -69,7 +69,7 @@ if ($art === 'v') {
 $tag['seiten'][$seite] = $s;
 ftruncate($fh, 0);
 rewind($fh);
-fwrite($fh, json_encode($tag, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+fwrite($fh, json_encode(natur_objekte($tag), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 fflush($fh);
 flock($fh, LOCK_UN);
 fclose($fh);

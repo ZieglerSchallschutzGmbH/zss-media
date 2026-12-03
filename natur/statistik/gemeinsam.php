@@ -23,6 +23,12 @@ function natur_leerer_tag(): array {
     return ['seiten' => [], 'herkunft' => [], 'geraet' => ['m' => 0, 'd' => 0]];
 }
 
+// Leere Listen als JSON-Objekt {} ausgeben, nicht als []
+function natur_objekte(array $tag): array {
+    foreach (['seiten', 'herkunft', 'geraet'] as $k) { $tag[$k] = (object)($tag[$k] ?? []); }
+    return $tag;
+}
+
 function natur_json(int $code, $daten): void {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');

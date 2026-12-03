@@ -56,6 +56,6 @@ for ($i = $tage - 1; $i >= 0; $i--) {
     $d = date('Y-m-d', strtotime("-$i days"));
     $f = "$ordner/$d.json";
     $tag = is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
-    $aus[] = ['datum' => $d] + (is_array($tag) ? $tag : natur_leerer_tag());
+    $aus[] = ['datum' => $d] + natur_objekte(is_array($tag) ? $tag : natur_leerer_tag());
 }
 natur_json(200, ['stand' => date('c'), 'tage' => $aus]);
