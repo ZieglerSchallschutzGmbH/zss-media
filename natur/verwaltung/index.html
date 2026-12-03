@@ -44,6 +44,7 @@
       <div class="kopf__marke"><img src="../assets/img/logo/natur-logo-gruen.svg" width="150" height="35" alt="NATUR"><span>Verwaltung</span></div>
       <div class="kopf__status" id="baustatus" aria-live="polite"></div>
       <div class="kopf__aktionen">
+        <button class="btn btn--leise" id="besucher" type="button" title="Wie oft welche Seite aufgerufen wird">Besucher</button>
         <button class="btn btn--leise" type="button" data-hilfe="" title="Hilfe (F1)">Hilfe</button>
         <a class="btn btn--leise" id="zur-seite" href="../index.html" target="_blank" rel="noopener">Website öffnen</a>
         <button class="btn btn--leise" id="abmelden" type="button">Abmelden</button>
@@ -62,6 +63,7 @@
 
     <main class="arbeitsflaeche" id="arbeitsflaeche">
       <div class="leer" id="leer"><p>Wähle links eine Seite aus oder lege eine neue an.</p><p><a href="#" data-hilfe="erste-schritte">Erste Schritte in der Hilfe ansehen</a></p></div>
+      <div id="statistik" class="statistik" hidden></div>
       <div id="editor" hidden>
         <div class="editorkopf">
           <div>
@@ -132,6 +134,7 @@
 <div class="meldung" id="meldung" role="status" aria-live="polite"></div>
 <script src="hilfe.js"></script>
 <script src="pruefung.js"></script>
+<script src="statistik.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

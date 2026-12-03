@@ -100,6 +100,15 @@
       const r = await this.api('GET', `${this.repo}/contents/${pfad.split('/').map(encodeURIComponent).join('/')}?ref=${id}`);
       return b64ZuText(r.content);
     }
+    async statistik() {
+      const fehlt = () => Object.assign(new Error('Zählung nicht eingerichtet'), { nichtEingerichtet: true });
+      if (location.hostname.endsWith('github.io')) throw fehlt();   // GitHub Pages kann kein PHP
+      const r = await fetch('../statistik/daten.php?tage=90', { cache: 'no-store', headers: { Authorization: 'Bearer ' + this.token } });
+      if (r.status === 404 || !(r.headers.get('Content-Type') || '').includes('json')) throw fehlt();
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.fehler || r.status);
+      return j;
+    }
     async baustatus(seit) {
       try {
         const r = await this.api('GET', `${this.repo}/actions/workflows/${KONFIG.workflow}/runs?per_page=3&branch=${KONFIG.branch}`);
@@ -128,6 +137,13 @@
     }
     async verlauf(pfad) { return (await this.api('GET', '/api/verlauf?pfad=' + encodeURIComponent(pfad))).liste; }
     async liesVersion(pfad, id) { return (await this.api('GET', `/api/version?pfad=${encodeURIComponent(pfad)}&id=${encodeURIComponent(id)}`)).text; }
+    async statistik() {
+      const r = await fetch('/statistik/daten.php?tage=90', { cache: 'no-store' });
+      if (!(r.headers.get('Content-Type') || '').includes('json')) throw Object.assign(new Error('Zählung nicht eingerichtet'), { nichtEingerichtet: true });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.fehler || r.status);
+      return j;
+    }
     async baustatus() { return this.letzterBau && this.letzterBau.ok === false ? { zustand: 'fehler', log: this.letzterBau.log } : { zustand: 'fertig' }; }
   }
 
@@ -278,6 +294,7 @@
     if (!s) return;
     Z.aktuell = s; Z.metaEntwurf = { ...s.meta }; Z.geaendert = false; Z.auswahl = null; Z.verlaufHinweis = null;
     $('#leer').hidden = true; $('#editor').hidden = false; $('#pruefleiste').hidden = false;
+    $('#statistik').hidden = true; $('#arbeitsflaeche').classList.remove('arbeitsflaeche--breit'); $('#besucher').setAttribute('aria-pressed', 'false');
     $('#ed-datei').textContent = s.datei + (GESCHUETZT.has(s.datei) ? ' · Hauptseite' : '');
     $('#umbenennen').disabled = $('#loeschen').disabled = GESCHUETZT.has(s.datei);
     $('#umbenennen').title = $('#loeschen').title = GESCHUETZT.has(s.datei) ? 'Hauptseiten sind im Menü und im Build fest eingetragen. Umbenennen oder Löschen bitte über Claude.' : '';
@@ -1025,8 +1042,23 @@
     } catch (e) { meldung('Fehler: ' + e.message, true); }
   }
 
+  // ---------------------------------------------------------------- Besucher
+  function zeigeStatistik() {
+    if (Z.geaendert && !confirm('Es gibt ungespeicherte Änderungen. Trotzdem wechseln und verwerfen?')) return;
+    Z.geaendert = false; Z.aktuell = null; Z.auswahl = null;
+    $('#leer').hidden = true; $('#editor').hidden = true; $('#pruefleiste').hidden = true;
+    $('#statistik').hidden = false; $('#arbeitsflaeche').classList.add('arbeitsflaeche--breit');
+    $('#besucher').setAttribute('aria-pressed', 'true');
+    zeigeListe();
+    NaturStatistik.zeige($('#statistik'), {
+      laden: () => Z.backend.statistik(),
+      seitenName: (datei) => { const s = Z.seiten.find((x) => x.datei === datei); return s ? seiteName(s) : datei; },
+    });
+  }
+
   // ---------------------------------------------------------------- Start
   function verbinde() {
+    $('#besucher').addEventListener('click', zeigeStatistik);
     $('#suche').addEventListener('input', zeigeListe);
     $('#neue-seite').addEventListener('click', neueSeiteDialog);
     $('#speichern').addEventListener('click', speichern);

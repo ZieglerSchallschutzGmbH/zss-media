@@ -210,6 +210,20 @@
 <li>Größere Umbauten wie Menü, Design, neue Bausteine oder Hauptseiten erledigt Claude.</li></ul>`,
       siehe: ['probleme'],
     },
+    {
+      id: 'besucher', titel: 'Besucher: Aufrufe und Verweildauer', stichworte: 'besucher statistik aufrufe zugriffe analyse analytics verweildauer zeit herkunft google handy geräte einstieg besuche zählung',
+      text: `<p>Oben rechts auf <b>Besucher</b> klicken. Du siehst, wie oft jede Seite aufgerufen wurde und wie lange sie offen war. Oben wählst du den Zeitraum: Heute, 7, 30 oder 90 Tage.</p>
+<ul><li><b>Seitenaufrufe</b>: jedes Öffnen einer Seite, auch mehrmals von derselben Person.</li>
+<li><b>Besuche</b> bzw. <b>Einstiege</b>: Aufrufe, die von außen kommen (Google, Instagram, Link in einer Mail, direkt eingetippt). Wer danach auf der Website weiterklickt, zählt nicht noch einmal als Besuch. Die Spalte Einstiege zeigt, auf welcher Seite die Leute ankommen.</li>
+<li><b>Ø Verweildauer</b>: wie lange eine Seite im Schnitt sichtbar offen war. Zeit in einem anderen Tab zählt nicht, höchstens 30 Minuten je Aufruf.</li>
+<li><b>Woher die Besuche kommen</b>: nur bei Einstiegen. „Direkt / unbekannt“ heißt: eingetippt, Lesezeichen, Mail-Programm oder der Browser hat die Herkunft verborgen.</li>
+<li>In der Tabelle sortiert ein Klick auf die Spaltenüberschrift.</li></ul>
+<h4>Was die Zählung nicht kann</h4>
+<p>Sie kennt keine Personen: keine Cookies, keine IP-Adresse, keine Kennung. Wiederkehrende Besucher lassen sich darum nicht erkennen. Wer einen Werbeblocker nutzt oder JavaScript abschaltet, fehlt teilweise. Suchmaschinen-Roboter werden herausgefiltert. Deine eigenen Aufrufe der Website zählen mit.</p>
+<h4>Wann gezählt wird</h4>
+<p>Nur auf dem eigenen Webspace mit PHP. Die Vorschau auf GitHub Pages zählt nicht; dort zeigt der Bereich „noch nicht eingerichtet“. Die Zahlen liegen als Tagesdateien auf dem Webspace und werden nach 400 Tagen gelöscht.</p>`,
+      siehe: ['bauen', 'claude'],
+    },
   ];
 
   const $ = (s) => document.querySelector(s);

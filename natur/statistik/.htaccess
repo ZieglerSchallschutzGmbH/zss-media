@@ -1,0 +1,17 @@
+# Natur Besucherstatistik: Datenordner und Hilfsdatei nicht ausliefern.
+RedirectMatch 403 /statistik/daten(/|$)
+<Files "gemeinsam.php">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
+# Authorization-Kopf an PHP weiterreichen (bei CGI/FastCGI sonst verschluckt)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>

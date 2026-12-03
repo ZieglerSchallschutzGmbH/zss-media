@@ -178,3 +178,52 @@ dialog::backdrop { background: rgba(20,30,25,.45); }
 .hilfe-siehe { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--linie); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 .hilfe-siehe h4 { margin: 0; width: 100%; font-size: 13px; color: var(--leise); text-transform: uppercase; letter-spacing: .05em; }
 .dlg details + label { margin-top: 14px; }
+
+/* Besucher */
+.arbeitsflaeche--breit { grid-column: 2 / -1; }
+.statistik { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px 28px; display: grid; gap: 14px; align-content: start; }
+.st-kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.st-kopf h2 { font-size: 21px; color: var(--gruen); }
+.st-kopf p { margin: 3px 0 0; color: var(--leise); font-size: 14px; }
+.st-zeitraum { display: flex; gap: 4px; flex-wrap: wrap; }
+.st-inhalt { display: grid; gap: 14px; }
+.st-karte { background: var(--papier); }
+.st-kennzahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.st-kz { background: var(--papier); border: 1px solid var(--linie); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 2px; }
+.st-kz__wert { font-size: 26px; font-weight: 700; color: var(--gruen); font-variant-numeric: tabular-nums; }
+.st-kz__name { font-size: 13px; color: var(--leise); }
+.st-verlauf { width: 100%; height: auto; display: block; }
+.st-verlauf rect { fill: var(--gruen); }
+.st-verlauf g:hover rect { fill: var(--gruen-hell); }
+.st-verlauf text { font-size: 11px; fill: var(--leise); font-family: Asap, Arial, sans-serif; }
+.st-verlauf .st-achse { stroke: var(--linie); }
+.st-tabelle-rahmen { overflow-x: auto; }
+.st-tabelle { width: 100%; border-collapse: collapse; font-size: 14px; }
+.st-tabelle th { text-align: left; font-weight: 600; color: var(--leise); font-size: 13px; padding: 6px 8px; border-bottom: 1px solid var(--linie); }
+.st-tabelle td { padding: 8px; border-bottom: 1px solid #EEE8DB; vertical-align: top; }
+.st-tabelle .zahl { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-tabelle th button { border: 0; background: none; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+.st-tabelle th button[aria-pressed="true"] { color: var(--gruen); }
+.st-seite { font-weight: 600; display: block; }
+.st-datei { font-size: 12px; color: var(--leise); display: block; }
+.st-spur, .st-balken__spur { display: block; height: 4px; background: #EEE8DB; border-radius: 2px; margin-top: 5px; overflow: hidden; }
+.st-spur span, .st-balken__spur span { display: block; height: 100%; background: var(--taupe); border-radius: 2px; }
+.st-zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.st-balken { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.st-balken li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; font-size: 14px; }
+.st-balken__wert { font-variant-numeric: tabular-nums; }
+.st-balken__wert small { color: var(--leise); margin-left: 4px; }
+.st-balken__spur { grid-column: 1 / -1; margin-top: 3px; }
+.st-balken__spur span { background: var(--gruen); }
+.st-leer { color: var(--leise); margin: 0; }
+.st-hinweis { border-left: 3px solid var(--taupe); line-height: 1.55; }
+.st-hinweis p { margin: 0 0 6px; }
+.st-fuss { font-size: 12px; color: var(--leise); margin: 0; line-height: 1.5; }
+@media (max-width: 1100px) { .arbeitsflaeche--breit { grid-column: 2 / -1; height: auto; min-height: 80vh; } }
+@media (max-width: 700px) {
+  .arbeitsflaeche--breit { grid-column: 1; }
+  .statistik { padding: 14px 16px 24px; }
+  .st-kennzahlen, .st-zweispaltig { grid-template-columns: 1fr 1fr; }
+  .st-zweispaltig { grid-template-columns: 1fr; }
+  .st-kz__wert { font-size: 22px; }
+}

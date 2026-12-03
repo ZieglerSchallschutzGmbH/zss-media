@@ -5,12 +5,15 @@
 # Weitere Kopf-Felder (optional): keyword: Suchbegriff | crumb: Name im Pfad | parent: produkte.html
 #   | datum: 2026-12-02 (Ratgeber) | entwurf: ja (wird nicht veröffentlicht) | noindex: ja
 # Umgebung (für GitHub Actions): NATUR_ROOT = Zielordner der fertigen Seite, NATUR_VORSCHAU=1 setzt überall noindex.
+#   NATUR_STATISTIK=1/0 bindet die Besucherzählung (assets/js/statistik.js → statistik/zaehler.php) ein oder nicht.
+#   Ohne Angabe: nur auf dem eigenen Webspace (NATUR_VORSCHAU nicht 1), denn GitHub Pages kann kein PHP.
 import re, pathlib, os
 
 QUELLE = pathlib.Path(os.environ.get("NATUR_QUELLE") or pathlib.Path(__file__).resolve().parent).resolve()
 ROOT = pathlib.Path(os.environ.get("NATUR_ROOT") or QUELLE.parent).resolve()
 SRC = QUELLE / "seiten"
 VORSCHAU = os.environ.get("NATUR_VORSCHAU") == "1"
+STATISTIK = os.environ.get("NATUR_STATISTIK", "0" if VORSCHAU else "1") == "1"
 
 ICONS = {
  "schall": '<path d="M9 9a10 10 0 0 1 0 14"/><path d="M14 5a16 16 0 0 1 0 22"/><path d="M4 13v6"/>',
@@ -139,6 +142,7 @@ NAV = [
     ("material.html", "material", "Material"),
     ("ratgeber.html", "ratgeber", "Ratgeber"),
     ("raumakustik.html", "raumakustik", "Raumakustik"),
+    ("ueber-uns.html", "ueber-uns", "Über uns"),
     ("kontakt.html", "kontakt", "Kontakt"),
 ]
 
@@ -181,7 +185,7 @@ FOOTER = f'''<section class="site-parent" aria-labelledby="parent-h">
     </div>
     <div>
       <h2>Natur Akustik</h2>
-      <ul><li><a href="material.html">Material &amp; Herkunft</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li><a href="raumakustik.html">Raumakustik-Rechner</a></li><li><a href="material.html#co2">CO₂-Rechner</a></li><li><a href="kontakt.html?anliegen=muster">Muster anfordern</a></li></ul>
+      <ul><li><a href="material.html">Material &amp; Herkunft</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li><a href="raumakustik.html">Raumakustik-Rechner</a></li><li><a href="material.html#co2">CO₂-Rechner</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html?anliegen=muster">Muster anfordern</a></li></ul>
     </div>
     <div>
       <h2>Kontakt</h2>
@@ -196,7 +200,7 @@ FOOTER = f'''<section class="site-parent" aria-labelledby="parent-h">
 </footer>
 <div class="site-float"><a href="kontakt.html?anliegen=muster">Muster anfordern</a><a class="site-float__alt" href="raumakustik.html">Raumakustik-Rechner</a></div>
 <div class="site-lightbox" role="dialog" aria-modal="true" aria-label="Bildansicht"><button type="button" aria-label="Schließen">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
-<script src="assets/js/site.js" defer></script>'''
+<script src="assets/js/site.js" defer></script>''' + (chr(10) + '<script src="assets/js/statistik.js" defer></script>' if STATISTIK else "")
 
 import json
 
@@ -224,7 +228,7 @@ CRUMBS = {
     "akustikdecke.html": ("Natur Akustikdecke", "produkte.html"), "ratgeber.html": ("Ratgeber", None),
     "ratgeber-raumakustik-raumtypen.html": ("Akustik nach Raumtyp", "ratgeber.html"),
     "ratgeber-akustikplanung.html": ("Akustikplanung", "ratgeber.html"),
-    "ratgeber-schafwolle-oder-pet-filz.html": ("Schafwolle oder PET-Filz?", "ratgeber.html"), "impressum.html": ("Impressum", None), "datenschutz.html": ("Datenschutz", None),
+    "ratgeber-schafwolle-oder-pet-filz.html": ("Schafwolle oder PET-Filz?", "ratgeber.html"), "ueber-uns.html": ("Über uns", None), "impressum.html": ("Impressum", None), "datenschutz.html": ("Datenschutz", None),
 }
 PRODUCT_LD = {
     "akustiksegel.html": ("Natur Akustiksegel", "Abgehängtes Akustiksegel aus 9 mm Silentum® Schafwollfilz im Fichtenrahmen. Light besonders leicht, Resistant mit Gipskarton."),
