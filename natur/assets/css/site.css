@@ -604,3 +604,6 @@ a.site-stern:hover { opacity: .75; }
   .site-team{grid-template-columns:1fr;gap:var(--space-4)}
   .site-zeitleiste li{grid-template-columns:1fr;gap:var(--space-1)}
 }
+
+/* Hero mit ganzem Foto (Über uns): Höhe folgt dem Bildformat 1599×756, höchstens 70 % der Fensterhöhe */
+.nt-hero--sub .nt-hero__media.site-hero-voll { height: clamp(260px, calc(100vw * 756 / 1599), 70vh); }
