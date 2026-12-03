@@ -264,7 +264,8 @@ def page_jsonld(meta):
             "author": {"@id": ZS + "#org"}, "publisher": {"@id": ZS + "#org"}, "mainEntityOfPage": url + "#webpage"})
     if meta.get("faq"):
         data["@graph"].append(meta["faq"])
-    data["@graph"].append({"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": meta["title"], "description": meta.get("desc", ""),
+    typ = {"ueber-uns.html": "AboutPage", "kontakt.html": "ContactPage", "ratgeber.html": "CollectionPage"}.get(f, "WebPage")
+    data["@graph"].append({"@type": typ, "@id": url + "#webpage", "url": url, "name": meta["title"], "description": meta.get("desc", ""),
                            "inLanguage": "de-AT", "isPartOf": {"@id": BASE + "#site"}})
     return json.dumps(data, ensure_ascii=False)
 
@@ -488,10 +489,18 @@ def seo_files():
         except Exception:
             pass
         return datetime.date.fromtimestamp(f.stat().st_mtime).isoformat()
-    urls = [("" if f.name == "index.html" else f.name, datum(f)) for f in veroeffentlicht() if not lies(f)[0].get("noindex")]
-    sm = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + NL + "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">" + NL + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>" + NL for u, d in urls) + "</urlset>" + NL
+    def bilder(f):   # Fotos der fertigen Seite für die Bild-Sitemap (ohne Logos und Grafiken)
+        try:
+            html = (ROOT / f.name).read_text(encoding="utf-8")
+        except Exception:
+            return []
+        srcs = re.findall(r'<img[^>]*?\ssrc="(assets/img/[^"]+\.(?:jpg|jpeg|png|webp))"', html)
+        return [s for s in dict.fromkeys(srcs) if "/logo/" not in s and "/icons/" not in s]
+    urls = [("" if f.name == "index.html" else f.name, datum(f), bilder(f)) for f in veroeffentlicht() if not lies(f)[0].get("noindex")]
+    eintrag = lambda u, d, b: (f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod>" + "".join(f"<image:image><image:loc>{BASE}{s}</image:loc></image:image>" for s in b) + "</url>" + NL)
+    sm = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + NL + "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\">" + NL + "".join(eintrag(*x) for x in urls) + "</urlset>" + NL
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
-    (ROOT / "robots.txt").write_text("User-agent: *" + NL + ("Disallow: /" if VORSCHAU else "Allow: /" + NL + "Disallow: /verwaltung/") + NL + "Sitemap: " + BASE + "sitemap.xml" + NL, encoding="utf-8")
+    (ROOT / "robots.txt").write_text("User-agent: *" + NL + ("Disallow: /" if VORSCHAU else "Allow: /" + NL + "Disallow: /verwaltung/" + NL + "Disallow: /statistik/") + NL + "Sitemap: " + BASE + "sitemap.xml" + NL, encoding="utf-8")
 
 NL = chr(10)
 
